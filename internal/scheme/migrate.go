@@ -37,6 +37,16 @@ var migrations = []darwin.Migration{
 			CREATE INDEX idx_users_university_id ON users(university_id);
 		`,
 	},
+	{
+		Version:     3,
+		Description: "Add class membership to users",
+		Script: `
+			ALTER TABLE users ADD COLUMN class_id uuid;
+			ALTER TABLE users ADD COLUMN class_name VARCHAR(100);
+			ALTER TABLE users ADD COLUMN nim VARCHAR(50);
+			CREATE INDEX idx_users_class_id ON users(class_id);
+		`,
+	},
 }
 
 // Migrate attempts to bring the schema for db up to date with the migrations

@@ -81,6 +81,9 @@ func (s *UserService) Register(ctx context.Context, in *userspb.RegisterInput) (
 		UniversityName:   in.GetUniversityName(),
 		ProgramStudiId:   in.GetProgramStudiId(),
 		ProgramStudiName: in.GetProgramStudiName(),
+		ClassId:          in.GetClassId(),
+		ClassName:        in.GetClassName(),
+		Nim:              in.GetNim(),
 	}
 
 	if err := repo.Create(ctx, user, string(hashed)); err != nil {
@@ -172,7 +175,7 @@ func (s *UserService) List(ctx context.Context, in *userspb.UserListInput) (*use
 		}
 	}
 
-	users, count, err := repo.List(ctx, in.GetRole(), limit, offset, keyword, orderBy, sort)
+	users, count, err := repo.List(ctx, in.GetRole(), in.GetClassId(), limit, offset, keyword, orderBy, sort)
 	if err != nil {
 		s.Log.Printf("error listing users: %v", err)
 		return nil, status.Error(codes.Internal, "failed to list users")
@@ -235,6 +238,9 @@ func (s *UserService) Update(ctx context.Context, in *userspb.UpdateUserInput) (
 		UniversityName:   in.GetUniversityName(),
 		ProgramStudiId:   in.GetProgramStudiId(),
 		ProgramStudiName: in.GetProgramStudiName(),
+		ClassId:          in.GetClassId(),
+		ClassName:        in.GetClassName(),
+		Nim:              in.GetNim(),
 		IsActive:         in.GetIsActive(),
 		UpdatedBy:        userID,
 	}
